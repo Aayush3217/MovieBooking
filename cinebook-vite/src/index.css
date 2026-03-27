@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { @apply bg-dark-900 text-white font-sans; min-height: 100vh; }
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-400 rounded-full; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-gold {
+    @apply bg-gold text-dark-900 font-semibold rounded-xl
+           hover:bg-gold-light active:scale-95
+           transition-all duration-200 hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply border border-dark-400 text-gray-400 rounded-xl
+           hover:border-gold hover:text-gold transition-all duration-200;
+  }
+  .btn-danger {
+    @apply bg-red-500/10 border border-red-500/30 text-red-400
+           rounded-lg hover:bg-red-500/20 transition-all duration-200
+           text-xs font-semibold px-3 py-1.5;
+  }
+
+  /* Card */
+  .card { @apply bg-dark-700 border border-dark-400 rounded-2xl; }
+
+  /* Input */
+  .input {
+    @apply bg-dark-800 border border-dark-400 rounded-xl px-4 py-3
+           text-white placeholder-gray-600 text-sm w-full
+           focus:outline-none focus:border-gold transition-colors duration-200;
+  }
+
+  /* Label */
+  .label { @apply block text-[11px] font-semibold uppercase tracking-widest text-gray-500 mb-1.5; }
+
+  /* Tags */
+  .tag-gold  { @apply text-[11px] bg-yellow-400/10 text-gold  px-2.5 py-0.5 rounded-full font-medium; }
+  .tag-flame { @apply text-[11px] bg-orange-400/10 text-flame px-2.5 py-0.5 rounded-full font-medium; }
+
+  /* Status badges */
+  .badge { @apply text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider; }
+  .badge-confirmed { @apply badge bg-blue-400/10  text-blue-400;  }
+  .badge-paid      { @apply badge bg-green-400/10 text-green-400; }
+  .badge-cancelled { @apply badge bg-red-400/10   text-red-400;   }
+  .badge-unpaid    { @apply badge bg-orange-400/10 text-flame;    }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply rounded-2xl;
+    background: linear-gradient(
+      90deg,
+      theme('colors.dark.700') 25%,
+      theme('colors.dark.500') 50%,
+      theme('colors.dark.700') 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* Toast — kept in regular CSS for fixed positioning */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 9999;
+  max-width: 320px;
+  animation: fadeUp 0.3s ease;
+}
+.toast.success { background:#0f2d1f; border:1px solid #2ecc71; color:#2ecc71; }
+.toast.error   { background:#2d0f0f; border:1px solid #e74c3c; color:#e74c3c; }
+
+/* ── E-Ticket styles ────────────────────────────────── */
+.ticket {
+  border: 1px solid var(--color-border, #2e2e4a);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.ticket-header {
+  background: #111;
+  color: #f0c040;
+  padding: 20px;
+  text-align: center;
+}
+.ticket-header h1 { font-size: 26px; letter-spacing: 4px; font-weight: 900; }
+.ticket-header p  { font-size: 11px; color: #888; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+.movie-section { background: #1a1a1a; color: white; padding: 18px; text-align: center; }
+.movie-title   { font-size: 20px; font-weight: 700; color: #f0c040; }
+.movie-meta    { font-size: 12px; color: #aaa; margin-top: 5px; }
+.ticket-body   { padding: 20px; background: #ffffff; }
+.info-row      { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px dashed #eee; }
+.info-label    { color: #999; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.info-value    { font-weight: 600; color: #111; font-size: 13px; }
+.divider       { border: none; border-top: 2px dashed #eee; margin: 14px 0; }
+.qr-section    { text-align: center; padding: 10px 0; }
+.qr-label      { font-size: 11px; color: #999; margin-top: 8px; }
+.ref-badge     { background: #111; color: #f0c040; text-align: center; padding: 14px; font-size: 17px; font-weight: 900; letter-spacing: 3px; font-family: monospace; }
+.status-badge  { display: inline-block; padding: 3px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.status-confirmed { background: #e8f5e9; color: #2e7d32; }
+.status-paid      { background: #e3f2fd; color: #1565c0; }
+.status-cancelled { background: #ffebee; color: #c62828; }
